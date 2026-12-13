@@ -11,3 +11,11 @@ class AgentState(TypedDict, total=False):
     clarify_answers: dict
     run_notes: Annotated[list, operator.add]   # nodes append, never overwrite
     brief: str
+    search_plan: dict        # title_variants, location, max_days_old, min_postings, fallbacks
+    raw_postings: Annotated[list, operator.add]   # every fetch appends; clean dedupes
+    postings: list           # cleaned, deduped postings
+    clean_stats: dict
+    fetch_log: Annotated[list, operator.add]
+    retry_count: int
+    sufficient: bool
+    limitations: Annotated[list, operator.add]
