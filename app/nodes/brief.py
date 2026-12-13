@@ -39,7 +39,7 @@ def brief(state):
         if not problems:
             prose, source = cand, f"llm:{provider}"
             break
-        notes.append(f"Number guard rejected LLM prose (attempt {attempt}): {'; '.join(problems)} | text: {cand.summary[:200]}")
+        notes.append(f"Number guard rejected LLM prose (attempt {attempt}): {'; '.join(problems)}")
         msgs = msgs + [HumanMessage("Rejected: " + "; ".join(problems) + ". Rewrite using only FACTS.")]
     if prose is None:
         notes.append("Summary uses the deterministic template.")
@@ -73,6 +73,9 @@ def brief(state):
         if req.get(k):
             assumptions.append(f"{k.capitalize()} preference '{req[k]}' was recorded but NOT applied as a "
                                "search filter; postings of all kinds are included.")
+    if req.get("currency") and str(req["currency"]).upper() != sal["currency"]:
+        assumptions.append(f"Currency '{req['currency']}' was requested, but salaries are reported in the "
+                           f"market currency {sal['currency']}; no conversion is applied.")
     log = list(state.get("run_notes", [])) + notes
     mb = MarketBrief(
         role=str(req.get("role")), location=str(plan["location"] or req.get("location")),

@@ -52,7 +52,7 @@ def test_guard_flags_invented_numbers_and_ignores_names():
     allowed = allowed_numbers(st["stats"], PLAN)
     assert bad_numbers("60 postings from 12 employers", allowed) == []
     assert bad_numbers("About 75 postings", allowed) == ["75"]
-    assert bad_numbers("the middle 50% earn more", allowed) == []
+    assert bad_numbers("Uses S3 and 3M tools, 60 postings", allowed, names=["S3", "3M"]) == []
 
 def good():
     return BriefProse(summary="60 Data Analyst postings from 12 employers were analysed. SQL and Python lead.",
@@ -99,3 +99,10 @@ def test_brief_with_no_salary_no_skills(monkeypatch):
     b = bn.brief(st)["brief"]
     assert b["recommendations"]["salary_band"]["status"] == "insufficient"
     assert b["hiring_outlook"]["rating"] == "Favourable" and "Very small sample" in b["hiring_outlook"]["reason"]
+
+def test_requested_currency_that_differs_is_disclosed_not_converted(monkeypatch):
+    st = state_for(mk(60, with_salary=12))
+    st["request"] = {**REQ, "currency": "USD"}
+    monkeypatch.setattr(bn, "call_structured", lambda s, m: (_ for _ in ()).throw(RuntimeError("down")))
+    a = bn.brief(st)["brief"]["run_notes"]["assumptions"]
+    assert any("USD' was requested" in x and "no conversion" in x for x in a)

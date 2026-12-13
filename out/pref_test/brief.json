@@ -1,0 +1,561 @@
+{
+  "role": "Data Analyst",
+  "location": "Pune",
+  "summary": "In Pune, there are 35 recent Data Analyst postings, with 8 posted in the last 7 days and 13 in the last 14 days. The market is spread across 22 distinct employers, but salary information is too sparse to compare.",
+  "summary_source": "llm:groq",
+  "insights": [
+    {
+      "kind": "demand",
+      "text": "35 relevant postings from 22 distinct employers were analysed.",
+      "confidence": "High",
+      "supporting_postings": 35,
+      "posting_ids": [
+        "5983248673",
+        "5978757910",
+        "5964194538",
+        "5972595056",
+        "5998083755",
+        "5999904019",
+        "6000814522",
+        "5981754831",
+        "5983292094",
+        "5981947902",
+        "5999913301",
+        "5992086363",
+        "5978641213",
+        "5981930757",
+        "5980304062",
+        "5995665824",
+        "5965393363",
+        "5981464890",
+        "5974798343",
+        "6001452966",
+        "5974337809",
+        "6002219599",
+        "5918525693",
+        "5925676148",
+        "5904039341",
+        "5950287552",
+        "5955821238",
+        "5889558269",
+        "5898504473",
+        "5962685140",
+        "5938927892",
+        "5938927859",
+        "5954486511",
+        "5947942494",
+        "5908351118"
+      ]
+    },
+    {
+      "kind": "recency",
+      "text": "13 of 35 dated postings (37.1%) were posted in the last 14 days and 22 in the last 30 days.",
+      "confidence": "High",
+      "supporting_postings": 35,
+      "posting_ids": [
+        "5983248673",
+        "5978757910",
+        "5964194538",
+        "5972595056",
+        "5998083755",
+        "5999904019",
+        "6000814522",
+        "5981754831",
+        "5983292094",
+        "5981947902",
+        "5999913301",
+        "5992086363",
+        "5978641213",
+        "5981930757",
+        "5980304062",
+        "5995665824",
+        "5965393363",
+        "5981464890",
+        "5974798343",
+        "6001452966",
+        "5974337809",
+        "6002219599",
+        "5918525693",
+        "5925676148",
+        "5904039341",
+        "5950287552",
+        "5955821238",
+        "5889558269",
+        "5898504473",
+        "5962685140",
+        "5938927892",
+        "5938927859",
+        "5954486511",
+        "5947942494",
+        "5908351118"
+      ]
+    },
+    {
+      "kind": "employers",
+      "text": "Top employers by postings: Citigroup (4), Cummins Inc. (4), EXL (3), Advanced Energy (2), Comscore (2).",
+      "confidence": "Medium",
+      "supporting_postings": 15,
+      "posting_ids": [
+        "5992086363",
+        "5995665824",
+        "5938927892",
+        "5938927859",
+        "5965393363",
+        "5981464890",
+        "5974798343",
+        "6002219599",
+        "5978641213",
+        "5904039341",
+        "5898504473",
+        "5964194538",
+        "5972595056",
+        "5918525693",
+        "5950287552"
+      ]
+    },
+    {
+      "kind": "salary",
+      "text": "Salary comparison is not possible: only 3 comparable salaries; need 10. Only 8.6% of postings disclose pay.",
+      "confidence": "Low",
+      "supporting_postings": 3,
+      "posting_ids": [
+        "5981947902",
+        "5925676148",
+        "5947942494"
+      ]
+    },
+    {
+      "kind": "skill",
+      "text": "Python is mentioned in 5 of 35 analysed postings (14.3%), counted from the visible posting text, so this is a lower bound.",
+      "confidence": "Low",
+      "supporting_postings": 5,
+      "posting_ids": [
+        "5999904019",
+        "5978641213",
+        "5925676148",
+        "5898504473",
+        "5938927892"
+      ]
+    },
+    {
+      "kind": "skill",
+      "text": "AWS is mentioned in 4 of 35 analysed postings (11.4%), counted from the visible posting text, so this is a lower bound.",
+      "confidence": "Low",
+      "supporting_postings": 4,
+      "posting_ids": [
+        "5978641213",
+        "5925676148",
+        "5898504473",
+        "5962685140"
+      ]
+    },
+    {
+      "kind": "skill",
+      "text": "SQL is mentioned in 4 of 35 analysed postings (11.4%), counted from the visible posting text, so this is a lower bound.",
+      "confidence": "Low",
+      "supporting_postings": 4,
+      "posting_ids": [
+        "5978641213",
+        "5981930757",
+        "5925676148",
+        "5898504473"
+      ]
+    },
+    {
+      "kind": "skill",
+      "text": "dbt is mentioned in 3 of 35 analysed postings (8.6%), counted from the visible posting text, so this is a lower bound.",
+      "confidence": "Low",
+      "supporting_postings": 3,
+      "posting_ids": [
+        "5978641213",
+        "5898504473",
+        "5962685140"
+      ]
+    },
+    {
+      "kind": "skill",
+      "text": "Apache Spark is mentioned in 2 of 35 analysed postings (5.7%), counted from the visible posting text, so this is a lower bound.",
+      "confidence": "Low",
+      "supporting_postings": 2,
+      "posting_ids": [
+        "5980304062",
+        "5995665824"
+      ]
+    }
+  ],
+  "recommendations": {
+    "job_titles": [
+      "Data Analyst",
+      "Analytics Analyst",
+      "Data Insights Analyst"
+    ],
+    "salary_band": {
+      "status": "insufficient",
+      "currency": "INR",
+      "period": "annual",
+      "low": null,
+      "median": null,
+      "high": null,
+      "n_comparable": 3,
+      "disclosure_pct": 8.6,
+      "note": "No salary band given: only 3 comparable salaries; need 10."
+    },
+    "lead_skills": [
+      "Python",
+      "AWS",
+      "SQL",
+      "dbt",
+      "Apache Spark",
+      "Power BI"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Favourable",
+    "reason": "35 postings from 22 employers; demand-side proxy only, no candidate-supply data."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_analysed": 35,
+    "postings_with_skills_analysed": 35,
+    "assumptions": [
+      "Salaries are annual, in INR (market currency of the search country); only employer-disclosed pay is used, Adzuna-estimated pay is excluded, nothing is converted.",
+      "Search: titles ['data analyst', 'analytics analyst', 'data insights analyst', 'business analyst', 'data scientist', 'data engineer', 'reporting analyst', 'bi analyst'], location 'Pune', last 90 days.",
+      "Confidence: High needs 30+ supporting postings, Medium 10-29, Low under 10; salary insights drop one level when under 20% of postings disclose pay (this run: 8.6%).",
+      "Counts reflect postings indexed by Adzuna only, not total market size; coverage varies by country.",
+      "Hiring outlook is a demand-side proxy from posting count and employer count (Favourable under 50 postings or 10 employers; Hard to fill at 200+ postings and 25+ employers; otherwise Competitive)."
+    ],
+    "limitations": [
+      "Broadening attempt 1: date range widened to 90 days and alternative job titles added",
+      "Skills come from Adzuna's truncated description (about 500 characters) plus the title, so counts are a lower bound on what full job ads mention",
+      "Salary statistics withheld: only 3 comparable salaries; need 10",
+      "1 salary range(s) wider than 3x (max/min)"
+    ],
+    "process_log": [
+      "Plan (groq): titles=['data analyst', 'analytics analyst', 'data insights analyst'], Pune [in], last 30 days, target 200, market currency INR",
+      "Fetch (groq): 1 search call(s), 53 postings pulled; Adzuna reports up to 53 matches",
+      "Cleaning: 53 fetched → 11 kept (0 duplicate IDs, 0 same-ad merges, 42 off-topic titles removed)",
+      "Broadening attempt 1: date range widened to 90 days and alternative job titles added",
+      "Fetch (groq): 1 search call(s), 96 postings pulled; Adzuna reports up to 96 matches",
+      "Cleaning: 149 fetched → 35 kept (53 duplicate IDs, 1 same-ad merges, 60 off-topic titles removed)",
+      "Skills (groq): 35/35 postings analysed in 1 chunk(s); 0 ungrounded skill mention(s) rejected",
+      "Stats: 35 postings, 22 employers; salary insufficient (n=3, disclosed 8.6%)"
+    ]
+  },
+  "evidence": {
+    "5983248673": {
+      "title": "Data Analyst - Looker",
+      "employer": "Fusemachines",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5983248673?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-30T14:16:36Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5978757910": {
+      "title": "Finance Data Analyst",
+      "employer": "Syngenta Group",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5978757910?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-26T01:08:02Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5964194538": {
+      "title": "Senior Data Analyst",
+      "employer": "Advanced Energy",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5964194538?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-13T12:29:01Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5972595056": {
+      "title": "SAP Data Analyst",
+      "employer": "Advanced Energy",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5972595056?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-20T12:35:39Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5998083755": {
+      "title": "Marketing Data Analyst",
+      "employer": "Qualys",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5998083755?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-10T22:13:22Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5999904019": {
+      "title": "Sr. Data Analyst",
+      "employer": "Weekday",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5999904019?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-11T22:14:32Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "6000814522": {
+      "title": "Sr. Data Analyst",
+      "employer": "Stanley Black and Decker",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/6000814522?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-12T12:47:34Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5981754831": {
+      "title": "Data Analyst- AI Enabler",
+      "employer": "METRO/MAKRO",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5981754831?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-28T18:16:57Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5983292094": {
+      "title": "Senior Data Analyst (Power BI)",
+      "employer": "Fusemachines",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5983292094?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-30T17:16:13Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5981947902": {
+      "title": "Sr. Data Analyst (Power BI developer )",
+      "employer": "Highrise Solutions LLP",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5981947902?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-28T22:34:35Z",
+      "salary_min": 500000.0,
+      "salary_max": 600000.0
+    },
+    "5999913301": {
+      "title": "Program & Product Ops Analyst (Data Analyst)",
+      "employer": "Rapid7",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5999913301?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-11T22:18:46Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5992086363": {
+      "title": "Senior Business Analyst-AI and Data Solutions",
+      "employer": "Citigroup",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5992086363?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-06T12:42:26Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5978641213": {
+      "title": "Data Engineer",
+      "employer": "EXL",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5978641213?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-25T22:28:05Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5981930757": {
+      "title": "Data Engineer (SQL and DAX)",
+      "employer": "Highrise Solutions LLP",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5981930757?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-28T22:21:23Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5980304062": {
+      "title": "Databricks Data Engineer",
+      "employer": "Infosys Limited",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5980304062?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-27T09:40:30Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5995665824": {
+      "title": "Senior Data Engineer",
+      "employer": "Citigroup",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5995665824?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-09T12:43:59Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5965393363": {
+      "title": "Data Engineer 2",
+      "employer": "Cummins Inc.",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5965393363?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-14T12:31:31Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5981464890": {
+      "title": "Data Engineer 7",
+      "employer": "Cummins Inc.",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5981464890?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-28T12:39:32Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5974798343": {
+      "title": "Data Engineer - Senior 3",
+      "employer": "Cummins Inc.",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5974798343?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-22T12:36:34Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "6001452966": {
+      "title": "AI Data Engineer - Senior",
+      "employer": "Cummins",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/6001452966?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-12T22:26:06Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5974337809": {
+      "title": "Data Engineer - Senior 2",
+      "employer": "Cummins",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5974337809?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-21T22:18:09Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "6002219599": {
+      "title": "AI Data Engineer - Senior",
+      "employer": "Cummins Inc.",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/6002219599?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-12-13T12:45:45Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5918525693": {
+      "title": "Data Analyst",
+      "employer": "Comscore",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5918525693?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-10-08T11:17:44Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5925676148": {
+      "title": "Data Analyst",
+      "employer": "Millions Advisory",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5925676148?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-10-13T16:59:38Z",
+      "salary_min": 500000.0,
+      "salary_max": 1700000.0
+    },
+    "5904039341": {
+      "title": "Business Data Analyst",
+      "employer": "EXL",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5904039341?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-09-30T21:11:52Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5950287552": {
+      "title": "Senior Data Analyst",
+      "employer": "Comscore",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5950287552?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-02T11:48:45Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5955821238": {
+      "title": "Sr Digital Advertising Data Analyst",
+      "employer": "DealerOn",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5955821238?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-06T22:12:31Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5889558269": {
+      "title": "Data & Reporting Analyst - 10437",
+      "employer": "Coupa Software",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5889558269?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-09-18T21:51:30Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5898504473": {
+      "title": "Data Engineer",
+      "employer": "EXL",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5898504473?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-09-25T21:30:07Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5962685140": {
+      "title": "Sr. Data Engineer (Snowflake)",
+      "employer": "Antal International",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5962685140?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-12T12:20:13Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5938927892": {
+      "title": "Senior PySpark Python Data Engineer - Assistant Vice President",
+      "employer": "Citigroup",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5938927892?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-10-23T11:30:55Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5938927859": {
+      "title": "Senior Machine Learning Data Scientist - Assistant Vice President",
+      "employer": "Citigroup",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5938927859?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-10-23T11:30:55Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5954486511": {
+      "title": "Senior Data Engineer",
+      "employer": "TripleLift",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5954486511?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-11-05T21:48:35Z",
+      "salary_min": null,
+      "salary_max": null
+    },
+    "5947942494": {
+      "title": "sr. Data Engineer",
+      "employer": "TalentOne HR Consulting LLP",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5947942494?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-10-31T17:22:41Z",
+      "salary_min": 2200000.0,
+      "salary_max": 2900000.0
+    },
+    "5908351118": {
+      "title": "BI Analyst",
+      "employer": "Everseen",
+      "location": "Pune, Maharashtra",
+      "url": "https://www.adzuna.in/details/5908351118?utm_medium=api&utm_source=9ec13c43",
+      "created": "2026-10-02T21:32:50Z",
+      "salary_min": null,
+      "salary_max": null
+    }
+  }
+}
