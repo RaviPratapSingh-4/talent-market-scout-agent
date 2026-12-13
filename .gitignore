@@ -7,3 +7,5 @@ __pycache__/
 *assessment*
 .data/
 out/
+*[Aa]ssessment*
+mentor_prompt*
