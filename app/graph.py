@@ -9,7 +9,7 @@ from app.nodes.plan import plan
 from app.nodes.save_prefs import save_prefs
 from app.nodes.stats_node import compute_stats_node
 from app.nodes.analyse import analyse
-from app.nodes.stubs import brief
+from app.nodes.brief import brief
 from app.nodes.sufficiency import broaden, check_sufficiency, route_after_check
 from app.state import AgentState
 

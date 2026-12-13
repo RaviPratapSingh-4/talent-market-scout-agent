@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel
 from pydantic import Field, field_validator
 from app.config import COUNTRY_CURRENCY
@@ -42,3 +44,63 @@ class PostingSkills(BaseModel):
 
 class SkillBatch(BaseModel):
     postings: list[PostingSkills]
+
+
+# ---------- market brief (final output) ----------
+class BriefProse(BaseModel):
+    """The ONLY part of the brief the LLM writes. Everything else is deterministic."""
+    summary: str
+    recommended_title: str
+    lead_skills: list[str] = Field(default_factory=list, max_length=8)
+
+Confidence = Literal["High", "Medium", "Low"]
+
+class Insight(BaseModel):
+    kind: Literal["demand", "recency", "employers", "salary", "skill"]
+    text: str
+    confidence: Confidence
+    supporting_postings: int
+    posting_ids: list[str]
+
+class SalaryBand(BaseModel):
+    status: Literal["ok", "insufficient"]
+    currency: str
+    period: str = "annual"
+    low: float | None = None          # middle 50% lower bound (p25)
+    median: float | None = None
+    high: float | None = None         # middle 50% upper bound (p75)
+    n_comparable: int
+    disclosure_pct: float
+    note: str
+
+class Recommendations(BaseModel):
+    job_titles: list[str]
+    salary_band: SalaryBand
+    lead_skills: list[str]
+
+class HiringOutlook(BaseModel):
+    rating: Literal["Favourable", "Competitive", "Hard to fill"]
+    reason: str
+
+class QA(BaseModel):
+    question: str
+    answer: str
+
+class RunNotes(BaseModel):
+    questions_and_answers: list[QA]
+    postings_analysed: int
+    postings_with_skills_analysed: int
+    assumptions: list[str]
+    limitations: list[str]
+    process_log: list[str]
+
+class MarketBrief(BaseModel):
+    role: str
+    location: str
+    summary: str
+    summary_source: str               # "llm:<provider>" or "template"
+    insights: list[Insight]
+    recommendations: Recommendations
+    hiring_outlook: HiringOutlook
+    run_notes: RunNotes
+    evidence: dict[str, dict]         # posting_id -> title, employer, location, url, created, salary

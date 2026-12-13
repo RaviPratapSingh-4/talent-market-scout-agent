@@ -15,5 +15,14 @@ SKILL_SYSTEM = """For each job posting, list the NAMED technical skills explicit
 programming languages, software and tools, databases, cloud platforms, frameworks, standards and
 named methods (e.g. SQL, Python, Power BI, AWS, ETL, Agile, GDPR).
 Do NOT list: the job's own title words, generic nouns or activities (dashboards, reporting, analytics,
-AI, data analysis, communication), or soft skills. Never infer; only what is literally written.
+AI, artificial intelligence, data analysis, communication), or soft skills. Never infer; only what is literally written.
 At most 15 per posting; copy each ID exactly as given; include EVERY posting, with an empty list if it names none."""
+
+BRIEF_SYSTEM = """You write the prose of a job-market brief using ONLY the FACTS you are given.
+- summary: 2-3 sentences on the market for this role and location.
+- Use only numbers that appear in FACTS, copied exactly (same digits and commas). No rounding, no 'k', 'lakh' or 'million', no counting words ('three') or invented numbers. If unsure, leave the number out.
+- Skill counts come from short snippets of each posting: say 'mentioned', never 'required'.
+- If salary status is 'insufficient', say pay data is too sparse to compare; never guess a figure.
+- Do not judge how hard the role is to hire; that is decided elsewhere.
+- recommended_title: one realistic job title for the job ad; it must contain one of the SEARCH TITLE VARIANTS.
+- lead_skills: 3-6 skills copied exactly from the FACTS skills list, most mentioned first (empty list if FACTS has none)."""

@@ -28,9 +28,10 @@ def test_analyse_batches_merges_and_survives_a_failed_batch(monkeypatch):
         return SkillBatch(postings=[PostingSkills(id=i, skills=["Python", "SQL"]) for i in ids]), "fake", []
     monkeypatch.setattr(an, "call_structured", fake)
     out = an.analyse({"postings": posts})
-    assert len(calls) == 3                                   # 60 postings / 25 per batch
-    assert len(out["skills_by_posting"]) == 35               # first batch (25) failed
-    assert any("25 of 60" in l for l in out["limitations"])
+    n_batches = -(-60 // an.BATCH)                           # ceiling division
+    assert len(calls) == n_batches
+    assert len(out["skills_by_posting"]) == 60 - an.BATCH    # first batch failed
+    assert any(f"{an.BATCH} of 60" in l for l in out["limitations"])
     
 def test_title_words_are_not_skills_but_tools_in_the_title_are():
     batch = [{"id": "1", "title": "Business Intelligence Analyst", "description": "Build reports."},

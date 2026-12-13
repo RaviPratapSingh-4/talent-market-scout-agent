@@ -1,5 +1,7 @@
 from langgraph.types import interrupt
 
+from app.nodes.intake import GENERIC_ROLES
+
 def clarify(state):
     questions = [
         "What kind of role exactly (e.g. data, backend, mechanical)?",
@@ -13,6 +15,10 @@ def clarify(state):
     for k in ("seniority", "remote"):
         if answers.get(k):
             req[k] = explicit[k] = answers[k]
-    return {"request": req, "explicit": explicit, "clarify_questions": questions,
+    limits = []
+    if (req.get("role") or "").strip().lower() in GENERIC_ROLES:      # vague or empty answer
+        limits.append(f"The role stayed generic ('{req['role']}') because the clarification did not "
+                      "narrow it; results may mix several kinds of jobs.")
+    return {"request": req, "explicit": explicit, "clarify_questions": questions, "limitations": limits,
             "clarify_answers": answers,
             "run_notes": [f"Clarification: {len(questions)} questions asked and answered"]}

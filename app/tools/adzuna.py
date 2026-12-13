@@ -72,6 +72,8 @@ def fetch_postings(country: str, what: str, where: str, max_days_old: int = 30,
             try:
                 data = _get(client, f"{BASE}/{country}/search/{page}", params)
             except AdzunaError as e:
+                if e.kind == "auth":
+                    raise                               # bad credentials: fail loudly, not as an empty result
                 errors.append(f"page {page}: {e}")
                 break                                   # keep partial results
             pages += 1

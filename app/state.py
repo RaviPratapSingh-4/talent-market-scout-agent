@@ -10,7 +10,8 @@ class AgentState(TypedDict, total=False):
     clarify_questions: list
     clarify_answers: dict
     run_notes: Annotated[list, operator.add]   # nodes append, never overwrite
-    brief: str
+    brief: dict              # final MarketBrief as a dict (JSON-ready)
+    brief_markdown: str
     search_plan: dict        # title_variants, location, max_days_old, min_postings, fallbacks
     raw_postings: Annotated[list, operator.add]   # every fetch appends; clean dedupes
     postings: list           # cleaned, deduped postings

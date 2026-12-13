@@ -5,7 +5,7 @@ from app.models import SkillBatch
 from app.prompts import SKILL_SYSTEM
 from app.skills import is_grounded, normalize
 
-CHUNK, BATCH = 200, 25     # datasets above 200 are split into chunks; LLM calls take 25 postings
+CHUNK, BATCH = 200, 15     # datasets above 200 are split into chunks; LLM calls take 15 postings
 
 def _chunks(xs, n):
     return [xs[i:i + n] for i in range(0, len(xs), n)]
@@ -42,7 +42,7 @@ def analyse(state):
                     SkillBatch, [SystemMessage(SKILL_SYSTEM), HumanMessage(_render(batch))])
             except Exception as e:
                 unextracted += [p["id"] for p in batch]
-                notes.append(f"Skill extraction failed for {len(batch)} postings: {str(e)[:120]}")
+                notes.append(f"Skill extraction failed for {len(batch)} postings: {e}")
                 continue
             notes += [f"LLM fallback: {f}" for f in failures]
             providers.add(provider)

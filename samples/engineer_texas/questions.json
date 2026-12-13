@@ -1,0 +1,17 @@
+{
+  "pauses": 1,
+  "questions_and_answers": [
+    {
+      "question": "What kind of role exactly (e.g. data, backend, mechanical)?",
+      "answer": "Data Engineer"
+    },
+    {
+      "question": "Seniority: junior, mid or senior?",
+      "answer": "senior"
+    },
+    {
+      "question": "Remote, hybrid or on-site?",
+      "answer": "remote"
+    }
+  ]
+}

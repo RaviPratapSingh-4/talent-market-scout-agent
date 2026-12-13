@@ -16,7 +16,7 @@ def compute_stats_node(state):
     if sal["outlier_ids"]:
         limits.append(f"{len(sal['outlier_ids'])} salary value(s) excluded as >{10}x from the median")
     if sal["wide_range_count"]:
-        limits.append(f"{sal['wide_range_count']} salary ranges are wider than 3x (max/min)")
+        limits.append(f"{sal['wide_range_count']} salary range(s) wider than 3x (max/min)")
     note = (f"Stats: {s['volume']['total_postings']} postings, {s['volume']['distinct_employers']} employers; "
             f"salary {sal['status']} (n={sal['n_comparable']}, disclosed {sal['disclosure_pct']}%)")
     return {"stats": s, "limitations": limits, "run_notes": [note]}
