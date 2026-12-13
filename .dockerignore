@@ -1,0 +1,12 @@
+.env
+.venv/
+.git/
+.data/
+.cache/
+out/
+__pycache__/
+*.pyc
+.pytest_cache/
+*assessment*
+*Assessment*
+mentor_prompt*

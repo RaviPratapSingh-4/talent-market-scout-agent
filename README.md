@@ -102,6 +102,15 @@ python run.py demo                 # CLI: one ambiguous and one clear request, s
 python -m pytest -q                # 65 tests, mocks and fixtures only, no API calls or keys needed
 ```
 
+### Docker
+
+```powershell
+docker build -t talent-scout .
+docker run --rm -p 8501:8501 --env-file .env -v scout-data:/app/.data talent-scout
+```
+
+Then open http://localhost:8501. The keys come from your local `.env` at run time and are never copied into the image (`.dockerignore` excludes it). The named volume `scout-data` keeps saved preferences between runs.
+
 Scripts in `scripts/` are small live checks (`python -m scripts.<name>`), for example `llm_check`, `tool_check`, `live_brief`.
 
 ## Samples
@@ -125,6 +134,7 @@ app/guard.py        number guard for LLM prose
 app/llm.py          provider fallback, structured output
 app/store.py        long-term preference Store
 streamlit_app.py    UI
+Dockerfile          container image for the Streamlit app
 tests/              65 tests with fixtures
 ```
 
