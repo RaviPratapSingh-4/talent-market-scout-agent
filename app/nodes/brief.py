@@ -21,6 +21,11 @@ def template_prose(request, stats):
         else f"No skill appeared in at least {MIN_SKILL_POSTINGS} postings."
     return " ".join([s1, s2, s3])
 
+ACRONYMS = {"etl", "bi", "ai", "ml", "sql", "it", "qa", "sap", "sre", "ui", "ux", "hr", "erp", "crm"}
+
+def _title(v):
+    return " ".join(w.upper() if w in ACRONYMS else w.capitalize() for w in v.split())
+
 def _dedupe(xs):
     return list(dict.fromkeys(xs))
 
@@ -39,7 +44,7 @@ def brief(state):
         if not problems:
             prose, source = cand, f"llm:{provider}"
             break
-        notes.append(f"Number guard rejected LLM prose (attempt {attempt}): {'; '.join(problems)}")
+        notes.append(f"Number guard rejected LLM prose (attempt {attempt}): {'; '.join(problems)} | text: {cand.summary[:200]}")
         msgs = msgs + [HumanMessage("Rejected: " + "; ".join(problems) + ". Rewrite using only FACTS.")]
     if prose is None:
         notes.append("Summary uses the deterministic template.")
@@ -50,8 +55,8 @@ def brief(state):
     lead = _dedupe([next(t for t in top if t.lower() == s.lower()) for s in prose.lead_skills])
     lead = [s for s in lead if counts[s] >= MIN_SKILL_POSTINGS] or \
            [s for s in top if counts[s] >= MIN_SKILL_POSTINGS][:5]
-    main_title = prose.recommended_title.strip() or plan["title_variants"][0].title()
-    titles = [main_title] + [v.title() for v in plan["title_variants"] if v.lower() not in main_title.lower()]
+    main_title = prose.recommended_title.strip() or _title(plan["title_variants"][0])
+    titles = [main_title] + [_title(v) for v in plan["title_variants"] if v.lower() not in main_title.lower()]
 
     capped = any(l["api_total"] and l["api_total"] > l["pages_fetched"] * 50 for l in state.get("fetch_log", []))
     outlook = hiring_outlook(stats["volume"], capped)

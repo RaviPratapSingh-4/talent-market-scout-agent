@@ -1,4 +1,5 @@
 """Number guard: the LLM may only write numbers that exist in the computed stats."""
+import math
 import re
 
 NUM = re.compile(r"(?<![A-Za-z\d.,])\d+(?:,\d{3})*(?:\.\d+)?")
@@ -8,6 +9,8 @@ def _collect(x, out):
         return
     if isinstance(x, (int, float)):
         out.add(float(x))
+        if isinstance(x, float):                     # text shows rounded figures: 145012.5 -> '145,012' or '145,013'
+            out.update({float(round(x)), round(x, 1), float(math.floor(x)), float(math.ceil(x))})
     elif isinstance(x, dict):
         for v in x.values():
             _collect(v, out)
@@ -19,7 +22,7 @@ def allowed_numbers(stats, plan):
     out = set()
     _collect(stats, out)
     out.add(float(plan.get("max_days_old", 0)))
-    out.update({7.0, 14.0, 30.0, 50.0})                    # recency window labels ('last 14 days')
+    out.update({7.0, 14.0, 30.0, 50.0})                    # window labels: 'last 14 days', 'middle 50%'
     return out
 
 def bad_numbers(text, allowed, names=()):
@@ -48,7 +51,8 @@ def facts_text(request, plan, stats):
     emps = "; ".join(f"{t['employer']} ({t['count']})" for t in vol["top_employers"][:5]) or "none"
     return (f"ROLE: {request.get('role')} | LOCATION: {request.get('location')}\n"
             f"SEARCH TITLE VARIANTS: {', '.join(plan['title_variants'])}\n"
-            f"Postings analysed: {vol['total_postings']}; distinct employers: {vol['distinct_employers']}\n"
+            f"Postings analysed: {vol['total_postings']}; distinct employers: {vol['distinct_employers']}; "
+            f"matching the requested titles exactly: {vol.get('primary_title_postings', vol['total_postings'])}\n"
             f"Posted in last 7/14/30 days: {rec['last_7_days']}/{rec['last_14_days']}/{rec['last_30_days']} "
             f"(of {rec['dated_postings']} dated)\n"
             f"Salary ({sal['period']}, {cur}): {s}\n"

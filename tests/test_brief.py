@@ -106,3 +106,22 @@ def test_requested_currency_that_differs_is_disclosed_not_converted(monkeypatch)
     monkeypatch.setattr(bn, "call_structured", lambda s, m: (_ for _ in ()).throw(RuntimeError("down")))
     a = bn.brief(st)["brief"]["run_notes"]["assumptions"]
     assert any("USD' was requested" in x and "no conversion" in x for x in a)
+
+def test_broadened_titles_are_disclosed_in_the_demand_insight():
+    from app.nodes.stats_node import compute_stats_node
+    ps = mk(40)
+    ps[0]["title"] = ps[1]["title"] = "Data Scientist"
+    plan = {**PLAN, "title_variants": ["data analyst", "data scientist"], "fallback_title_variants": ["data scientist"]}
+    st = {"search_plan": plan, "postings": ps, "skills_by_posting": {}, "fetch_log": []}
+    stats = compute_stats_node(st)["stats"]
+    assert stats["volume"]["primary_title_postings"] == 38
+    demand = build_insights(ps, stats)[0]
+    assert "Only 38 match" in demand.text and "other 2 match" in demand.text
+
+def test_guard_accepts_rounded_and_label_numbers():
+    allowed = allowed_numbers({"salary": {"median": 145012.5, "pct": 16.04}}, PLAN)
+    assert bad_numbers("median USD 145,012 or 145,013, middle 50%, 16.0%", allowed) == []
+    assert bad_numbers("median USD 150,000", allowed) == ["150,000"]
+
+def test_acronyms_in_titles():
+    assert bn._title("etl engineer") == "ETL Engineer" and bn._title("data analyst") == "Data Analyst"

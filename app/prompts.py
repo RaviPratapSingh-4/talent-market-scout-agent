@@ -23,6 +23,7 @@ BRIEF_SYSTEM = """You write the prose of a job-market brief using ONLY the FACTS
 - Use only numbers that appear in FACTS, copied exactly (same digits and commas). No rounding, no 'k', 'lakh' or 'million', no counting words ('three') or invented numbers. If unsure, leave the number out.
 - Skill counts come from short snippets of each posting: say 'mentioned', never 'required'.
 - If salary status is 'insufficient', say pay data is too sparse to compare; never guess a figure.
+- If 'matching the requested titles exactly' is lower than 'Postings analysed', say that some postings are neighbouring roles.
 - Do not judge how hard the role is to hire; that is decided elsewhere.
 - recommended_title: one realistic job title for the job ad; it must contain one of the SEARCH TITLE VARIANTS.
 - lead_skills: 3-6 skills copied exactly from the FACTS skills list, most mentioned first (empty list if FACTS has none)."""

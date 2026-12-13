@@ -23,6 +23,10 @@ def build_insights(postings, stats, top_skills=5):
     text = f"{n} relevant postings from {e} distinct employers were analysed."
     if vol["missing_employer"]:
         text += f" {vol['missing_employer']} postings had no employer name."
+    pp = vol.get("primary_title_postings", n)
+    if pp < n:
+        text += (f" Only {pp} match the requested title(s) {vol['primary_titles']}; the other {n - pp} match "
+                 "neighbouring titles that were added when the search was broadened.")
     out.append(Insight(kind="demand", text=text, confidence=confidence(n),
                        supporting_postings=n, posting_ids=all_ids))
 

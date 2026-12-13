@@ -1,9 +1,14 @@
+from app.nodes.clean import _matches
 from app.stats import compute_stats
 
 def compute_stats_node(state):
     plan = state["search_plan"]
     s = compute_stats(state["postings"], plan.get("currency"), state.get("skills_by_posting"))
     sal = s["salary"]
+    fallback = set(plan.get("fallback_title_variants", []))
+    primary = [v for v in plan.get("title_variants", []) if v not in fallback] or plan.get("title_variants", [])
+    s["volume"]["primary_titles"] = primary
+    s["volume"]["primary_title_postings"] = sum(_matches(p["title"], primary) for p in state["postings"])
     limits = []
     for l in state.get("fetch_log", []):
         got = l["pages_fetched"] * 50

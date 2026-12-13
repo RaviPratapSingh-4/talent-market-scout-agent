@@ -13,3 +13,5 @@ langgraph-checkpoint-sqlite>=3.2,<4
 langgraph-checkpoint-postgres>=3.3,<4
 psycopg[binary]>=3.3
 psycopg-pool>=3.3
+# UI
+streamlit==1.68.0
