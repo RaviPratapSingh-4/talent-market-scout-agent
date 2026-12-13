@@ -3,12 +3,17 @@ import re
 def _norm(s):
     return re.sub(r"\s+", " ", (s or "").strip().lower())
 
-def _words(s):
-    return set(re.findall(r"[a-z0-9+#.]+", _norm(s)))
+def _tokens(s):
+    return re.findall(r"[a-z0-9+#]+", _norm(s))
 
 def _matches(title, variants):
-    w = _words(title)
-    return any(_words(v) <= w for v in variants)     # all words of a variant appear in the title
+    """True if some variant appears in the title as an adjacent, in-order phrase."""
+    t = _tokens(title)
+    for v in variants:
+        vt = _tokens(v)
+        if vt and any(t[i:i + len(vt)] == vt for i in range(len(t) - len(vt) + 1)):
+            return True
+    return False
 
 def clean_postings(raw, variants):
     seen, by_key, kept = set(), {}, []

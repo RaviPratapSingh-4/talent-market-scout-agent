@@ -3,6 +3,7 @@ import pathlib
 
 from app.nodes.clean import clean_postings
 from app.nodes.sufficiency import MAX_RETRIES, broaden, check_sufficiency, route_after_check
+from app.nodes.clean import _matches
 
 FX = pathlib.Path(__file__).parent / "fixtures"
 load = lambda n: json.loads((FX / n).read_text())["postings"]
@@ -34,3 +35,9 @@ def test_retry_ladder_and_limit():
     assert s["search_plan"]["location"] == "Y" and s["retry_count"] == MAX_RETRIES
     out = check_sufficiency(s)
     assert out["limitations"] and route_after_check({**s, **out}) == "analyse"
+    
+def test_title_match_requires_adjacent_words():
+    assert _matches("Senior Data Analyst", ["data analyst"])
+    assert _matches("Sr. Data-Analyst (Remote)", ["data analyst"])
+    assert not _matches("Analyst, Data Management", ["data analyst"])
+    assert not _matches("Analyst - Supply Chain Analytics", ["analytics analyst"])

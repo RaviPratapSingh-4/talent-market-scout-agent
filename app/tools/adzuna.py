@@ -9,7 +9,7 @@ from app.models import Posting
 
 load_dotenv()
 BASE = "https://api.adzuna.com/v1/api/jobs"
-PAGE_SIZE, MAX_PAGES, TIMEOUT, RETRIES = 50, 8, 20.0, 3
+PAGE_SIZE, MAX_PAGES, TIMEOUT, RETRIES = 50, 5, 20.0, 3
 
 class AdzunaError(Exception):
     def __init__(self, kind: str, detail: str = ""):
@@ -105,7 +105,7 @@ def search_jobs(what: str, where: str, country: str = "in", max_days_old: int = 
     max_days_old: only postings newer than this many days (default 30).
     Returns a short summary; the full postings are stored by the system.
     """
-    result = fetch_postings(country, what, where, max_days_old)
+    result = fetch_postings(country, what, where, max_days_old, max_pages=MAX_PAGES) 
     log = result["log"]
     summary = (f"Fetched {len(result['postings'])} postings in {log['pages_fetched']} page(s); "
                f"Adzuna reports {log['api_total']} total matches. Errors: {log['errors'] or 'none'}.")

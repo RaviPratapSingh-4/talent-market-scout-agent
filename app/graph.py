@@ -3,9 +3,11 @@ from langgraph.graph import END, START, StateGraph
 
 from app.nodes.clarify import clarify
 from app.nodes.clean import clean
+from app.nodes.fetch import fetch
 from app.nodes.intake import intake
+from app.nodes.plan import plan
 from app.nodes.save_prefs import save_prefs
-from app.nodes.stubs import analyse, brief, fetch, plan
+from app.nodes.stubs import analyse, brief
 from app.nodes.sufficiency import broaden, check_sufficiency, route_after_check
 from app.state import AgentState
 
