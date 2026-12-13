@@ -10,3 +10,10 @@ PLAN_SYSTEM = """You plan a job-posting search for a hiring request.
 FETCH_SYSTEM = """You run the job search. Call the search_jobs tool once per title variant
 (at most 3 calls), always with the plan's country, location and max_days_old.
 Use a different title variant in each call. Do not answer in prose."""
+
+SKILL_SYSTEM = """For each job posting, list the NAMED technical skills explicitly written in its text:
+programming languages, software and tools, databases, cloud platforms, frameworks, standards and
+named methods (e.g. SQL, Python, Power BI, AWS, ETL, Agile, GDPR).
+Do NOT list: the job's own title words, generic nouns or activities (dashboards, reporting, analytics,
+AI, data analysis, communication), or soft skills. Never infer; only what is literally written.
+At most 15 per posting; copy each ID exactly as given; include EVERY posting, with an empty list if it names none."""

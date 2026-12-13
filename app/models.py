@@ -35,3 +35,10 @@ class SearchPlan(BaseModel):
         if v not in COUNTRY_CURRENCY:
             raise ValueError(f"country must be one of {sorted(COUNTRY_CURRENCY)}")
         return v
+    
+class PostingSkills(BaseModel):
+    id: str
+    skills: list[str] = Field(default_factory=list, max_length=15)
+
+class SkillBatch(BaseModel):
+    postings: list[PostingSkills]

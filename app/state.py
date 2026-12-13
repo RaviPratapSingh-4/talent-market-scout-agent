@@ -19,3 +19,5 @@ class AgentState(TypedDict, total=False):
     retry_count: int
     sufficient: bool
     limitations: Annotated[list, operator.add]
+    skills_by_posting: dict   # {posting_id: [skills]} filled by the skill-extraction step
+    stats: dict               # every number in the brief comes from here
