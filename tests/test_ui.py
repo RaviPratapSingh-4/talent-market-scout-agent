@@ -49,6 +49,7 @@ def test_form_pause_resume_and_result(fakes):
     at.button(key="resume").click().run()
     assert not at.exception and at.session_state["phase"] == "done"
     assert at.session_state["result"]["brief"]["hiring_outlook"]["rating"]
+    assert any("Processing log" in e.label for e in at.expander)               # log is collapsed, not dropped
 
 def test_blank_answers_still_resume(fakes):
     at = AppTest.from_file(APP, default_timeout=60).run()

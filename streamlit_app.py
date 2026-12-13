@@ -100,7 +100,11 @@ else:
               f"{band['median']:,.0f}" if band["status"] == "ok" else "insufficient data")
     tab_brief, tab_json, tab_evidence = st.tabs(["Brief", "JSON", "Evidence"])
     with tab_brief:
-        st.markdown(ss.result["markdown"])
+        head, sep, tail = ss.result["markdown"].partition("**Processing log**")   # keep the technical log out of the way
+        st.markdown(head)
+        if sep:
+            with st.expander("Processing log (technical details)"):
+                st.markdown(tail)
         st.download_button("Download Markdown", ss.result["markdown"], "brief.md", key="dl_md")
     with tab_json:
         st.json(b, expanded=False)
