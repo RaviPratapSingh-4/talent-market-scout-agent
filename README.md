@@ -2,6 +2,8 @@
 
 **Live demo:** https://ravi-talent-scout.streamlit.app/ (free tier: the first load can take a minute to wake up, and a run takes 2 to 5 minutes).
 
+**Demo video (2-3 min):** https://drive.google.com/file/d/1_VpceZ4H9hu4bDqRl_Ib2i_DALXV9aDB/view?usp=sharing
+
 A human-in-the-loop agent (LangGraph + LangChain) that turns a hiring request such as *"Data Analyst, Bangalore"* into an evidence-backed market brief: how many jobs are open, what they pay, which skills employers mention, and how hard the role looks to fill. The brief is produced as JSON and Markdown, and every number traces back to real job postings.
 
 **Core rule: Python computes every number; the LLM only plans, extracts skills, and writes prose.** A number guard checks the written summary against the computed stats before it is published.
