@@ -25,7 +25,7 @@ ss.setdefault("thread", uuid.uuid4().hex)
 ss.setdefault("questions", [])
 ss.setdefault("result", None)
 ss.setdefault("error", None)
-ss.setdefault("user_id", "demo")
+ss.setdefault("user_id", "guest-" + uuid.uuid4().hex[:6])   # fresh ID per visitor, so saved preferences are not shared
 
 def advance(payload):
     """Run or resume the graph on this session's thread, then move to the right phase."""
@@ -48,7 +48,7 @@ st.caption("Hiring request in, evidence-backed market brief out. Every number is
 
 with st.sidebar:
     st.subheader("Session")
-    ss.user_id = st.text_input("User ID (for saved preferences)", value=ss.user_id, key="user_id_input")
+    ss.user_id = st.text_input("User ID (for saved preferences)", value=ss.user_id, key="user_id_input", help="Same ID = same saved preferences. Type a name to reuse it later.")
     item = store.get(("user_prefs", ss.user_id), "profile")
     st.write("Saved preferences:", item.value if item else "none yet")
     st.write("Memory backend:", store_mod.BACKEND)
