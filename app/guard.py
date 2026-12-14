@@ -42,11 +42,11 @@ def facts_text(request, plan, stats):
     vol, rec, sal, sk = stats["volume"], stats["recency"], stats["salary"], stats["skills"]
     cur = sal["currency"]
     if sal["status"] == "ok":
-        s = (f"status=ok; median={cur} {sal['median']:,.0f}; middle 50% = {cur} {sal['p25']:,.0f} to "
+        s = (f"enough pay data to report; median={cur} {sal['median']:,.0f}; middle 50% = {cur} {sal['p25']:,.0f} to "
              f"{cur} {sal['p75']:,.0f}; comparable salaries n={sal['n_comparable']}; "
              f"share of postings disclosing pay={sal['disclosure_pct']}%")
     else:
-        s = f"status=insufficient; share of postings disclosing pay={sal['disclosure_pct']}%"
+        s = f"NOT ENOUGH pay data to report a median; share of postings disclosing pay={sal['disclosure_pct']}%"
     skills = "; ".join(f"{x['skill']}={x['count']} postings ({x['pct']}%)" for x in sk["top"][:10]) or "none"
     emps = "; ".join(f"{t['employer']} ({t['count']})" for t in vol["top_employers"][:5]) or "none"
     return (f"ROLE: {request.get('role')} | LOCATION: {request.get('location')}\n"
