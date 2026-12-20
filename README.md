@@ -151,5 +151,6 @@ tests/              65 tests with fixtures
 - **Broadening adds neighbouring job titles;** the brief reports how many postings match the requested titles exactly.
 - **Coverage:** counts reflect postings indexed by Adzuna, not total market size, and vary by country.
 - **LLM quota:** free tiers run out. The fallback and the deterministic summary template keep the run alive, but quality drops.
-- **Not built:** plan-approval pause, parallel batch analysis with `Send` (batches run sequentially), deployment. The Postgres Store backend is untested; SQLite is what was verified.
+- **Not built:** plan-approval pause and parallel batch analysis with `Send` (batches run sequentially). The Postgres Store backend is untested; SQLite is what was verified.
 - **Paused runs live in memory** (`MemorySaver`); restarting the app loses a paused run.
+- **Deployed app storage:** saved preferences use a local SQLite file, which may reset when the Streamlit Cloud app restarts.
